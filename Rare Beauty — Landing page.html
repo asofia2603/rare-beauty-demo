@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rare Beauty — Beauty that feels like you</title>
+<meta name="description" content="Rare Beauty: makeup that celebrates your individuality. Discover Soft Pinch, Positive Light and Liquid Touch.">
+<style>
+:root{
+  --cream:#F7F1EB; --rose:#E8C9C4; --terra:#A66D68; --brown:#40312E; --white:#FFFFFF;
+  --ink:#40312E; --muted:#7d6c67; --line:rgba(64,49,46,.14);
+  --serif:"Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Helvetica Neue",Arial,system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.wrap{width:min(1200px,92%);margin:0 auto}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.sec{padding:clamp(84px,11vw,144px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head .kicker{display:block;margin-bottom:14px}
+.sec-head p{max-width:380px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--brown);color:var(--white);padding:17px 34px;font-size:12px;letter-spacing:.2em;font-weight:600;border-radius:999px;border:1px solid var(--brown);transition:transform .3s var(--ease),background .3s,color .3s;white-space:nowrap}
+.btn:hover{background:var(--terra);border-color:var(--terra);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brown)}
+.btn.ghost:hover{background:var(--brown);color:var(--white)}
+.btn.small{padding:12px 20px;font-size:11px}
+.btn.full{width:100%}
+.link{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px;font-weight:600}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ANNOUNCE + NAV */
+.announce{background:var(--brown);color:var(--cream);text-align:center;font-size:12px;letter-spacing:.14em;padding:9px 16px}
+.announce b{color:var(--rose);font-weight:600}
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,241,235,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(64,49,46,.35)}
+.nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;width:min(1280px,94%);margin:0 auto}
+.links{display:flex;gap:36px;font-size:13px;letter-spacing:.08em}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;transition:width .35s var(--ease)}
+.links a:hover::after,.links a.active::after{width:100%}
+.logo{font-family:var(--serif);font-size:28px;letter-spacing:.02em;justify-self:center;white-space:nowrap}
+.actions{justify-self:end;display:flex;gap:4px;align-items:center}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative;transition:background .3s}
+.icon-btn:hover{background:var(--rose)}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.count{position:absolute;top:2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--terra);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .35s var(--ease)}
+.count.show{transform:scale(1)}
+.count.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.45)}}
+.burger{display:none}
+.mmenu{position:fixed;inset:0;z-index:70;background:var(--cream);transform:translateX(-100%);transition:transform .5s var(--ease);padding:110px 8% 40px;display:flex;flex-direction:column}
+.mmenu.open{transform:none}
+.mmenu a{font-family:var(--serif);font-size:42px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mmenu .close{position:absolute;top:18px;right:18px}
+.mmenu small{margin-top:auto;font-size:12px;color:var(--muted);letter-spacing:.1em}
+
+/* OVERLAYS: search, cart, toast */
+.scrim{position:fixed;inset:0;background:rgba(64,49,46,.35);opacity:0;pointer-events:none;transition:opacity .4s;z-index:80}
+.scrim.show{opacity:1;pointer-events:auto}
+.search{position:fixed;top:0;left:0;right:0;z-index:90;background:var(--cream);padding:28px 0 40px;transform:translateY(-105%);transition:transform .5s var(--ease);box-shadow:0 20px 50px -30px rgba(0,0,0,.4)}
+.search.open{transform:none}
+.search-bar{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.search-bar input{flex:1;background:none;border:0;font-family:var(--serif);font-size:clamp(1.6rem,3.5vw,2.6rem);outline:none;color:var(--ink);min-width:0}
+.search-bar input::placeholder{color:#b9a9a4}
+.search-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:26px;max-height:46vh;overflow:auto}
+.sr{display:flex;gap:14px;align-items:center;background:var(--white);padding:12px;border-radius:14px;text-align:left;transition:transform .3s var(--ease)}
+.sr:hover{transform:translateY(-3px)}
+.sr .dot{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.sr b{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.sr span{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:90;background:var(--cream);transform:translateX(105%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 50px -30px rgba(0,0,0,.4)}
+.cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-size:30px}
+.cart-body{flex:1;overflow:auto;padding:12px 28px}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-item .thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.cart-item b{display:block;font-weight:500;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px}
+.qty button:hover{background:var(--rose)}
+.cart-item .price{font-size:14px;text-align:right}
+.cart-item .rm{display:block;font-size:11px;color:var(--muted);margin-top:6px;text-decoration:underline;margin-left:auto}
+.cart-foot{padding:24px 28px 30px;border-top:1px solid var(--line);background:var(--white)}
+.cart-foot .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
+.cart-foot small{display:block;color:var(--muted);font-size:12px;margin:6px 0 18px}
+.cart-empty{text-align:center;padding:70px 10px;color:var(--muted)}
+.cart-empty h4{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:var(--brown);color:var(--cream);padding:14px 22px;border-radius:999px;font-size:13px;z-index:100;transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.5);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{transform:translate(-50%,0)}
+.totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--white);box-shadow:0 10px 25px -12px rgba(0,0,0,.4);display:grid;place-items:center;z-index:40;opacity:0;transform:translateY(20px);transition:all .4s var(--ease);pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--rose)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;width:min(1280px,94%);margin:0 auto;padding:48px 0 70px;min-height:min(820px,calc(100svh - 120px))}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--terra)}
+.hero h1{font-size:clamp(3.3rem,8.2vw,7.4rem);margin-bottom:26px}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero .sub{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--muted);max-width:420px;margin-bottom:38px}
+.hero-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero-meta{list-style:none;display:flex;gap:32px;flex-wrap:wrap;margin-top:58px;font-size:12px;color:var(--muted);letter-spacing:.04em;padding-top:26px;border-top:1px solid var(--line);max-width:520px}
+.hero-meta b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;color:var(--ink);line-height:1.1}
+.hero-art{position:relative;width:100%;max-width:560px;aspect-ratio:4/5;justify-self:end;--px:0;--py:0}
+.arch{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:radial-gradient(circle at 32% 18%,#fff 0%,rgba(255,255,255,0) 42%),linear-gradient(172deg,#F5E3DE 0%,#E8C9C4 50%,#C48A83 100%)}
+.arch::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-10%;height:44%;background:linear-gradient(transparent,rgba(166,109,104,.38))}
+.ghost{position:absolute;left:50%;top:14%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:clamp(4rem,10vw,7rem);color:rgba(255,255,255,.55);white-space:nowrap;line-height:1;z-index:1}
+.prod-hero{position:absolute;left:50%;top:52%;width:50%;transform:translate(-50%,-50%) translate(calc(var(--px)*-18px),calc(var(--py)*-18px));transition:transform .8s var(--ease);z-index:2;filter:drop-shadow(0 30px 34px rgba(64,49,46,.3));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{margin-top:-14px}}
+.chip{position:absolute;background:var(--white);border-radius:999px;padding:10px 16px;font-size:12px;box-shadow:0 14px 30px -18px rgba(64,49,46,.5);display:flex;gap:10px;align-items:center;z-index:3;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--terra);display:inline-block}
+.chip-1{left:-4%;top:18%;animation:float 7s ease-in-out infinite}
+.chip-2{right:-2%;bottom:14%;animation:float 8s ease-in-out infinite reverse}
+.stars{color:var(--terra);letter-spacing:2px;font-size:12px}
+.scroll-cue{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue::after{content:"";width:1px;height:34px;background:var(--terra);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* MARQUEE */
+.marquee{background:var(--rose);overflow:hidden;white-space:nowrap;padding:20px 0;border-block:1px solid rgba(64,49,46,.08)}
+.track{display:inline-flex;gap:56px;animation:marq 32s linear infinite;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);font-style:italic}
+.track span{display:inline-flex;align-items:center;gap:56px}
+.track span::after{content:"✦";font-style:normal;font-size:14px;color:var(--terra)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* NEW ARRIVALS */
+#new{padding:70px 0}
+.new-card{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border-radius:28px;overflow:hidden;min-height:340px}
+.new-card .txt{padding:clamp(30px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.new-card h3{font-size:clamp(2rem,3.6vw,3rem);margin:14px 0 16px}
+.new-card p{color:var(--muted);margin-bottom:30px;max-width:420px}
+.new-card .vis{background:linear-gradient(135deg,#F5E3DE,#E8C9C4);display:grid;place-items:center;position:relative;min-height:260px}
+.new-card .vis svg{width:min(260px,70%)}
+.new-card .pill{position:absolute;top:22px;left:22px;background:var(--brown);color:var(--cream);font-size:10px;letter-spacing:.18em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.swatches-row{display:flex;gap:10px;margin-top:4px}
+.swatches-row button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .25s}
+.swatches-row button:hover{transform:scale(1.12)}
+.swatches-row button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--cream),0 0 0 3px var(--brown)}
+
+/* BEST SELLERS */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.card{position:relative;display:flex;flex-direction:column;background:transparent}
+.pimg{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;display:grid;place-items:center;transition:transform .6s var(--ease)}
+.pimg svg{width:56%;transition:transform .7s var(--ease)}
+.card:hover .pimg svg{transform:scale(1.07) rotate(-3deg)}
+.badge{position:absolute;top:14px;left:14px;background:var(--white);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px;font-weight:600;z-index:2}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;z-index:2;transition:transform .3s}
+.fav:hover{transform:scale(1.1)}
+.fav svg{width:18px;height:18px;fill:none;stroke:var(--brown);stroke-width:1.6}
+.fav.on svg{fill:var(--terra);stroke:var(--terra)}
+.pinfo{padding:18px 4px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.pinfo h3{font-size:22px;line-height:1.15}
+.pinfo .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.pinfo .price{color:var(--ink);font-size:15px;font-weight:500}
+.pinfo .shade{font-size:12px;color:var(--muted);min-height:18px}
+.add{margin-top:auto;padding-top:12px}
+.add .btn{width:100%}
+.skel{opacity:.6}
+
+/* BRAND STORY */
+.story{background:var(--brown);color:var(--cream);overflow:hidden;position:relative}
+.story .kicker{color:var(--rose)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.story h2{font-size:clamp(2.4rem,5vw,4.2rem);margin:18px 0 26px}
+.story h2 em{color:var(--rose)}
+.story p{color:#d9c8c3;max-width:480px;margin-bottom:18px;font-size:16px}
+.story .sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--rose);margin-top:26px}
+.story-art{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E8C9C4,#A66D68 70%,#7a4f4b);display:grid;place-items:center;overflow:hidden}
+.story-art .ring{position:absolute;inset:8%;border:1px dashed rgba(247,241,235,.35);border-radius:50%;animation:spin 40s linear infinite}
+.story-art .ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--cream);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story-art .q{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--white);text-align:center;padding:0 14%;line-height:1.2}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(247,241,235,.18)}
+.pillar{padding:34px 28px 0 0}
+.pillar+.pillar{padding-left:28px;border-left:1px solid rgba(247,241,235,.18)}
+.pillar .n{font-family:var(--serif);font-size:44px;color:var(--rose);line-height:1}
+.pillar h4{font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 10px;font-weight:600}
+.pillar p{font-size:14px;color:#cdb9b3;margin:0}
+.counters{display:flex;gap:44px;flex-wrap:wrap;margin-top:34px}
+.counters div{font-size:12px;color:#cdb9b3;letter-spacing:.06em}
+.counters b{display:block;font-family:var(--serif);font-size:40px;font-weight:400;color:var(--cream);line-height:1}
+
+/* CATEGORIES */
+.cats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;height:clamp(460px,58vw,620px)}
+.cat{position:relative;border-radius:26px;overflow:hidden;cursor:pointer;isolation:isolate;text-align:left;display:flex;align-items:flex-end;padding:30px;transition:transform .6s var(--ease)}
+.cat:hover{transform:translateY(-6px)}
+.cat .bg{position:absolute;inset:0;z-index:-1;transition:transform 1.2s var(--ease)}
+.cat:hover .bg{transform:scale(1.06)}
+.cat .bg svg{width:100%;height:100%}
+.cat .lbl{background:rgba(255,255,255,.9);padding:20px 24px;border-radius:18px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;backdrop-filter:blur(6px);transition:background .3s}
+.cat:hover .lbl{background:var(--white)}
+.cat h3{font-size:clamp(2.2rem,3.6vw,3.2rem)}
+.cat small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+.cat .arr{width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center;flex:none;transition:transform .4s var(--ease),background .3s}
+.cat:hover .arr{transform:rotate(-45deg);background:var(--terra)}
+.cat .arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-face .bg{background:linear-gradient(160deg,#F5E3DE,#E8C9C4 60%,#D9A9A1)}
+.c-lips .bg{background:linear-gradient(160deg,#A66D68,#7a4f4b)}
+.c-eyes .bg{background:linear-gradient(160deg,#F7F1EB,#E9DED6)}
+
+/* NEWSLETTER */
+.news{padding:clamp(70px,9vw,110px) 0 0}
+.news-box{background:var(--rose);border-radius:32px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.news-box::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(64,49,46,.15);box-shadow:0 0 0 60px rgba(255,255,255,.12)}
+.news h2{font-size:clamp(2.2rem,4.2vw,3.4rem);margin:14px 0 14px}
+.news p{color:#5b4a46;max-width:430px}
+.perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px}
+.perks span{background:rgba(255,255,255,.55);padding:7px 14px;border-radius:999px}
+.form{position:relative;z-index:1}
+.field{display:flex;background:var(--white);border-radius:999px;padding:6px 6px 6px 24px;box-shadow:0 14px 34px -22px rgba(64,49,46,.5);transition:box-shadow .3s}
+.field:focus-within{box-shadow:0 0 0 2px var(--terra),0 14px 34px -22px rgba(64,49,46,.5)}
+.field input{flex:1;border:0;outline:none;background:none;font-size:15px;min-width:0}
+.field .btn{padding:15px 26px}
+.msg{font-size:13px;margin:14px 0 0 24px;min-height:20px;color:#5b4a46}
+.msg.err{color:#8a2f2f}
+.msg.ok{color:#2f6b45}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#5b4a46;margin-top:16px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--brown)}
+
+/* FOOTER */
+footer{padding:90px 0 36px;margin-top:clamp(70px,9vw,110px)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+.foot-logo{font-family:var(--serif);font-size:44px;line-height:1}
+.foot-grid p{color:var(--muted);font-size:14px;margin-top:18px;max-width:300px}
+.foot-grid h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:18px;color:var(--terra)}
+.foot-grid ul{list-style:none;display:grid;gap:11px;font-size:14px}
+.foot-grid ul a{position:relative;color:var(--ink)}
+.foot-grid ul a:hover{color:var(--terra)}
+.social{display:flex;gap:10px;margin-top:6px}
+.social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.social a:hover{background:var(--brown);color:var(--cream);border-color:var(--brown);transform:translateY(-3px)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:26px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.legal nav{display:flex;gap:22px;flex-wrap:wrap}
+.legal a:hover{color:var(--ink)}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .links{display:none}
+  .burger{display:grid}
+  .nav-inner{grid-template-columns:auto 1fr auto}
+  .logo{justify-self:start;font-size:24px}
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:30px;min-height:auto}
+  .hero-art{justify-self:center;max-width:460px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr}
+  .story-art{max-width:420px;margin:0 auto;width:100%}
+  .cats{grid-template-columns:1fr;height:auto}
+  .cat{min-height:340px}
+  .news-box{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .new-card{grid-template-columns:1fr}
+  .new-card .vis{min-height:240px}
+}
+@media (max-width:620px){
+  .announce{font-size:11px}
+  .nav-inner{height:66px}
+  .actions .icon-btn{width:40px;height:40px}
+  .hero h1{font-size:clamp(3rem,15vw,4.6rem)}
+  .hero-meta{gap:22px}
+  .hero-meta b{font-size:24px}
+  .chip{font-size:11px;padding:8px 12px}
+  .grid4{gap:16px}
+  .pinfo h3{font-size:17px}
+  .pinfo .meta{font-size:12px}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar+.pillar{padding:26px 0;border-left:0}
+  .pillar+.pillar{border-top:1px solid rgba(247,241,235,.18)}
+  .sec-head{margin-bottom:36px}
+  .field{flex-direction:column;border-radius:22px;padding:14px;gap:10px}
+  .field input{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .field .btn{width:100%}
+  .msg{margin-left:4px}
+  .foot-grid{grid-template-columns:1fr}
+  .legal{flex-direction:column}
+  .cart-foot .btn{width:100%}
+  .btn{padding:15px 26px}
+  .search-results{grid-template-columns:1fr}
+  .cart-item .price{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce">Free shipping over $50 &nbsp;·&nbsp; <b>Use WELCOME10</b> for 10% off your first order</div>
+
+<!-- Navbar -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    </button>
+    <nav class="links" aria-label="Main">
+      <a href="#new">New Arrivals</a>
+      <a href="#makeup">Makeup</a>
+      <a href="#best-sellers">Best Sellers</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#top" class="logo" aria-label="Rare Beauty home">Rare Beauty</a>
+    <div class="actions">
+      <button class="icon-btn" id="openSearch" aria-label="Search">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn" id="openCart" aria-label="Open bag">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count" id="count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="icon-btn close" id="closeMenu" aria-label="Close menu">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a href="#new" data-close>New Arrivals</a>
+  <a href="#makeup" data-close>Makeup</a>
+  <a href="#best-sellers" data-close>Best Sellers</a>
+  <a href="#about" data-close>About</a>
+  <small>Beauty that feels like you.</small>
+</div>
+
+<!-- Search -->
+<div class="scrim" id="scrim"></div>
+<div class="search" id="search" role="dialog" aria-label="Search products">
+  <div class="wrap">
+    <div class="search-bar">
+      <svg class="icon" viewBox="0 0 24 24" style="width:26px;height:26px"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search blush, lip oil, foundation…" autocomplete="off">
+      <button class="icon-btn" id="closeSearch" aria-label="Close search">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-results" id="results"></div>
+  </div>
+</div>
+
+<!-- Cart -->
+<aside class="cart" id="cart" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h3>Your bag</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close bag">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="top">
+
+<!-- 02. Hero -->
+<section class="hero" id="hero">
+  <div class="hero-copy reveal">
+    <span class="eyebrow">New Collection · 2026</span>
+    <h1>Beauty that <em>feels</em> like you.</h1>
+    <p class="sub">Discover makeup that celebrates your individuality.</p>
+    <div class="hero-cta">
+      <a href="#best-sellers" class="btn">EXPLORE PRODUCTS</a>
+      <a href="#about" class="link">Our story</a>
+    </div>
+    <ul class="hero-meta">
+      <li><b>40+</b>shades per formula</li>
+      <li><b>4.8★</b>average rating</li>
+      <li><b>Vegan</b>&amp; cruelty-free</li>
+    </ul>
+  </div>
+
+  <div class="hero-art reveal" id="heroArt" aria-label="Campaign visual: natural makeup">
+    <div class="arch"></div>
+    <div class="ghost">natural</div>
+    <svg class="prod-hero" viewBox="0 0 200 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EBD8D2"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="246" rx="70" ry="8" fill="#40312E" opacity=".18"/>
+      <rect x="62" y="30" width="76" height="200" rx="26" fill="url(#hg)" stroke="#40312E" stroke-opacity=".15"/>
+      <rect x="66" y="8" width="68" height="34" rx="10" fill="#A66D68"/>
+      <rect x="70" y="92" width="60" height="62" rx="8" fill="#E8C9C4"/>
+      <text x="100" y="128" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#40312E">Soft Pinch</text>
+    </svg>
+    <div class="chip chip-1"><i></i>Soft Pinch · Liquid Blush</div>
+    <div class="chip chip-2"><span class="stars">★★★★★</span> 12k reviews</div>
+    <div class="scroll-cue">Scroll</div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Soft Pinch</span><span>Positive Light</span><span>Liquid Touch</span><span>Tinted Lip Oil</span><span>Beauty that feels like you</span>
+    <span>Soft Pinch</span><span>Positive Light</span><span>Liquid Touch</span><span>Tinted Lip Oil</span><span>Beauty that feels like you</span>
+  </div>
+</div>
+
+<!-- New Arrivals -->
+<section class="wrap" id="new" style="padding-top:110px">
+  <div class="new-card reveal">
+    <div class="txt">
+      <span class="kicker">New Arrivals</span>
+      <h3>Soft Pinch, now in 12 new shades.</h3>
+      <p>Pick your undertone and see how the new blush looks on your skin tone. Built to layer, blend and last.</p>
+      <div class="swatches-row" id="newSwatches" role="group" aria-label="Choose a shade"></div>
+      <p id="newShade" style="font-size:13px;margin:16px 0 26px;color:var(--muted)">Shade: <b style="color:var(--ink)">Rosy Petal</b></p>
+      <div><a href="#best-sellers" class="btn small" style="display:inline-flex">SHOP THE SHADES</a></div>
+    </div>
+    <div class="vis">
+      <span class="pill">New</span>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="82" fill="#fff" opacity=".5"/>
+        <circle cx="100" cy="100" r="66" fill="#40312E"/>
+        <circle cx="100" cy="100" r="54" id="newDisc" fill="#E8A9A3"/>
+        <circle cx="84" cy="86" r="10" fill="#fff" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 03. Best Sellers -->
+<section class="sec" id="best-sellers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Best Sellers</span>
+        <h2>Loved by you.</h2>
+      </div>
+      <p>The four formulas our community reaches for every day. Tap a shade, add to your bag.</p>
+    </div>
+    <div class="grid4" id="grid"></div>
+  </div>
+</section>
+
+<!-- 04. Brand story -->
+<section class="sec story" id="about">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <span class="kicker">Our Philosophy</span>
+      <h2>Makeup should <em>amplify</em>, not erase.</h2>
+      <p>Rare Beauty was built on a simple idea: you don't need to become someone else to feel beautiful. Our formulas are designed to enhance what makes you unique, not hide it behind a mask.</p>
+      <p>Every shade is tested on real skin, every texture is made to feel like a second skin, and every product is made with care for the planet and for you.</p>
+      <p class="sig">— Be yourself, just brighter.</p>
+      <div class="counters">
+        <div><b data-count="2400000">0</b>happy customers</div>
+        <div><b data-count="40">0</b>shades per foundation</div>
+        <div><b data-count="100">0</b>% cruelty-free</div>
+      </div>
+    </div>
+    <div class="story-art reveal" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="q">“Confidence is the most<br>natural shade.”</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pillars reveal">
+      <div class="pillar"><div class="n">01</div><h4>Individuality first</h4><p>Shades for every undertone, textures for every skin type. There is no single standard of beauty.</p></div>
+      <div class="pillar"><div class="n">02</div><h4>Made to be real</h4><p>Lightweight, skin-like finishes that look like you on your best day, not a costume.</p></div>
+      <div class="pillar"><div class="n">03</div><h4>Clean &amp; kind</h4><p>Vegan, cruelty-free and refillable packaging where possible. Beauty that respects everyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. Categories -->
+<section class="sec" id="makeup">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Shop by category</span>
+        <h2>Find your focus.</h2>
+      </div>
+      <p>Start with your face, your lips or your eyes. Every category is built to work together.</p>
+    </div>
+    <div class="cats">
+      <button class="cat c-face reveal" data-cat="Face" aria-label="Shop Face">
+        <div class="bg" aria-hidden="true">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><circle cx="200" cy="230" r="120" fill="#fff" opacity=".35"/><ellipse cx="200" cy="250" rx="90" ry="110" fill="#F5E3DE" opacity=".8"/></svg>
+        </div>
+        <div class="lbl"><div><h3>Face</h3><small>Foundation, blush, highlighter</small></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </button>
+      <button class="cat c-lips reveal" data-cat="Lips" aria-label="Shop Lips">
+        <div class="bg" aria-hidden="true">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M120 250 Q200 190 280 250 Q200 320 120 250Z" fill="#E8C9C4" opacity=".7"/><path d="M280 250 Q200 290 120 250" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/></svg>
+        </div>
+        <div class="lbl"><div><h3 style="color:var(--brown)">Lips</h3><small>Tinted oils, glosses, liners</small></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </button>
+      <button class="cat c-eyes reveal" data-cat="Eyes" aria-label="Shop Eyes">
+        <div class="bg" aria-hidden="true">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M90 250 Q200 150 310 250 Q200 350 90 250Z" fill="#fff" opacity=".8"/><circle cx="200" cy="250" r="44" fill="#A66D68" opacity=".55"/></svg>
+        </div>
+        <div class="lbl"><div><h3>Eyes</h3><small>Liners, mascara, shadows</small></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 06. Newsletter -->
+<section class="news">
+  <div class="wrap">
+    <div class="news-box reveal">
+      <div>
+        <span class="kicker" style="color:var(--brown)">Newsletter</span>
+        <h2>Join the Rare circle.</h2>
+        <p>Early access to new shades, beauty tips from our artists and 10% off your first order.</p>
+        <div class="perks"><span>Early access</span><span>Beauty tips</span><span>Birthday gift</span></div>
+      </div>
+      <form class="form" id="news" novalidate>
+        <div class="field">
+          <input type="email" id="email" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn" type="submit">SUBSCRIBE</button>
+        </div>
+        <label class="check"><input type="checkbox" id="agree" required> I agree to receive emails from Rare Beauty and accept the privacy policy.</label>
+        <p class="msg" id="newsMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Rare Beauty</div>
+        <p>Makeup that celebrates your individuality. Made with care, designed to feel like you.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#new">New Arrivals</a></li>
+          <li><a href="#makeup">Makeup</a></li>
+          <li><a href="#best-sellers">Best Sellers</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping &amp; returns</a></li>
+          <li><a href="#">Shade finder</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@rarebeauty.example">hello@rarebeauty.example</a></li>
+          <li><a href="tel:+18005550123">+1 (800) 555-0123</a></li>
+          <li>Mon–Fri, 9am–6pm EST</li>
+        </ul>
+        <div class="social" style="margin-top:20px">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.5-1.2 4.8.3 4.3 2.8S12.5 16 10.5 14.5"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="m10 9.5 4 2.5-4 2.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Rare Beauty. All rights reserved.</span>
+      <nav>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  const $ = (s, c=document) => c.querySelector(s);
+  const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+  const fmt = n => '$' + n.toFixed(2);
+
+  /* ---------- Data ---------- */
+  const products = [
+    { id:'blush', name:'Soft Pinch Liquid Blush', short:'Liquid Blush', price:24, badge:'Best seller', rating:4.9, reviews:8120, type:'blush', cat:'Face',
+      shades:[['Joy','#F2A7A0'],['Hope','#E58C8A'],['Enough','#C9737A'],['Rosy Petal','#E8A9A3']] },
+    { id:'oil', name:'Soft Pinch Tinted Lip Oil', short:'Tinted Lip Oil', price:20, badge:'New', rating:4.8, reviews:5430, type:'oil', cat:'Lips',
+      shades:[['Nude Glow','#D9A08E'],['Berry Kiss','#8E3D4E'],['Rose Milk','#E7AFAA']] },
+    { id:'highlight', name:'Positive Light Highlighter', short:'Highlighter', price:28, badge:'Editor pick', rating:4.8, reviews:3190, type:'highlight', cat:'Face',
+      shades:[['Champagne','#F1DCC0'],['Gold Hour','#E9C27F'],['Rose Glow','#F0C6BE']] },
+    { id:'foundation', name:'Liquid Touch Foundation', short:'Liquid Touch', price:38, badge:'40 shades', rating:4.7, reviews:12480, type:'foundation', cat:'Face',
+      shades:[['Light Neutral','#F3D2B8'],['Medium Warm','#D9A57E'],['Deep Golden','#A46C48']] }
+  ];
+
+  const cart = [];
+
+  /* ---------- SVG product art ---------- */
+  function art(type, c){
+    const shade = c || '#E8A9C4';
+    switch(type){
+      case 'blush': return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="#40312E" opacity=".12"/><circle cx="100" cy="100" r="74" fill="#fff"/><circle cx="100" cy="100" r="58" fill="${shade}"/><circle cx="82" cy="80" r="12" fill="#fff" opacity=".35"/></svg>`;
+      case 'oil': return `<svg viewBox="0 0 120 240"><rect x="30" y="6" width="60" height="30" rx="6" fill="#40312E"/><rect x="24" y="34" width="72" height="200" rx="18" fill="#fff" stroke="#40312E" stroke-opacity=".12"/><rect x="24" y="110" width="72" height="90" rx="0" fill="${shade}" opacity=".9"/><rect x="34" y="60" width="10" height="120" rx="5" fill="#fff" opacity=".5"/></svg>`;
+      case 'highlight': return `<svg viewBox="0 0 240 120"><rect x="10" y="24" width="220" height="72" rx="36" fill="#fff" stroke="#40312E" stroke-opacity=".12"/><rect x="26" y="36" width="188" height="48" rx="24" fill="${shade}"/><ellipse cx="80" cy="50" rx="46" ry="8" fill="#fff" opacity=".55"/></svg>`;
+      case 'foundation': return `<svg viewBox="0 0 120 240"><rect x="50" y="4" width="20" height="30" rx="3" fill="#40312E"/><rect x="40" y="30" width="40" height="22" rx="6" fill="#40312E"/><rect x="26" y="50" width="68" height="180" rx="30" fill="#fff" stroke="#40312E" stroke-opacity=".12"/><rect x="26" y="130" width="68" height="100" rx="0" fill="${shade}" opacity=".9"/><rect x="36" y="80" width="8" height="90" rx="4" fill="#fff" opacity=".5"/></svg>`;
+    }
+    return '';
+  }
+  const grad = c => `linear-gradient(160deg, #fff 0%, ${c} 140%)`;
+  const tint = c => `linear-gradient(170deg,#F7F1EB 0%,#F0DCD6 60%,${c}33 100%)`;
+
+  /* ---------- Render: best sellers ---------- */
+  const grid = $('#grid');
+  const favs = new Set();
+  grid.innerHTML = products.map((p,i)=>`
+    <article class="card reveal" style="transition-delay:${i*90}ms" data-id="${p.id}">
+      <div class="pimg" style="background:${tint(p.shades[0][1])}" data-pimg>
+        <span class="badge">${p.badge}</span>
+        <button class="fav" aria-label="Save ${p.name}" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        </button>
+        ${art(p.type, p.shades[0][1])}
+      </div>
+      <div class="pinfo">
+        <h3>${p.name}</h3>
+        <div class="meta"><span class="stars">★★★★★</span><span>${p.rating} · ${p.reviews.toLocaleString('en-US')}</span></div>
+        <div class="swatches-row" role="group" aria-label="Shades">
+          ${p.shades.map((s,j)=>`<button aria-label="${s[0]}" title="${s[0]}" data-shade="${j}" aria-pressed="${j===0}" style="background:${s[1]}"></button>`).join('')}
+        </div>
+        <div class="shade">Shade: <span data-shade-name>${p.shades[0][0]}</span></div>
+        <div class="meta" style="margin-top:2px"><span class="price">${fmt(p.price)}</span><span>Free returns</span></div>
+        <div class="add"><button class="btn" data-add="${p.id}">ADD TO BAG</button></div>
+      </div>
+    </article>`).join('');
+
+  // shade selection + favourites
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.card'); if(!card) return;
+    const p = products.find(x => x.id === card.dataset.id);
+    const sb = e.target.closest('[data-shade]');
+    if(sb){
+      const j = +sb.dataset.shade;
+      $$('[data-shade]', card).forEach(b => b.setAttribute('aria-pressed', b === sb));
+      $('[data-shade-name]', card).textContent = p.shades[j][0];
+      const pimg = $('[data-pimg]', card);
+      pimg.style.background = tint(p.shades[j][1]);
+      pimg.querySelector('svg:last-of-type, svg:not(.x)') ;
+      const svgs = $$('svg', pimg); const last = svgs[svgs.length-1];
+      if(last) last.outerHTML = art(p.type, p.shades[j][1]);
+      return;
+    }
+    const fav = e.target.closest('.fav');
+    if(fav){
+      const on = !favs.has(p.id);
+      on ? favs.add(p.id) : favs.delete(p.id);
+      fav.classList.toggle('on', on); fav.setAttribute('aria-pressed', on);
+      toast(on ? `Saved ${p.short}` : `Removed ${p.short} from saved`);
+      return;
+    }
+    const add = e.target.closest('[data-add]');
+    if(add){
+      const shadeBtn = $('[data-shade][aria-pressed="true"]', card);
+      const j = shadeBtn ? +shadeBtn.dataset.shade : 0;
+      addToCart(p, p.shades[j][0]);
+    }
+  });
+
+  /* ---------- New arrivals swatches ---------- */
+  const newShades = [['Rosy Petal','#E8A9C4'],['Peach Dawn','#F0B69A'],['Mauve Hush','#B98A9E'],['Terra Glow','#A66D68']];
+  const ns = $('#newSwatches');
+  ns.innerHTML = newShades.map((s,i)=>`<button aria-label="${s[0]}" title="${s[0]}" aria-pressed="${i===0}" style="background:${s[1]}" data-ns="${i}"></button>`).join('');
+  ns.addEventListener('click', e => {
+    const b = e.target.closest('[data-ns]'); if(!b) return;
+    const i = +b.dataset.ns;
+    $$('[data-ns]', ns).forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#newShade b').textContent = newShades[i][0];
+    $('#newDisc').setAttribute('fill', newShades[i][1]);
+  });
+
+  /* ---------- Cart ---------- */
+  const countEl = $('#count');
+  function addToCart(p, shade){
+    const key = p.id + '|' + shade;
+    const found = cart.find(i => i.key === key);
+    if(found) found.qty++;
+    else cart.push({ key, id:p.id, name:p.name, shade, price:p.price, type:p.type, color:p.shades.find(s=>s[0]===shade)[1], qty:1 });
+    updateCount(true);
+    renderCart();
+    toast(`Added ${p.short} · ${shade}`);
+  }
+  function updateCount(bump){
+    const total = cart.reduce((a,i)=>a+i.qty,0);
+    countEl.textContent = total;
+    countEl.classList.toggle('show', total > 0);
+    if(bump){ countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump'); }
+  }
+  function renderCart(){
+    const body = $('#cartBody'), foot = $('#cartFoot');
+    if(!cart.length){
+      body.innerHTML = `<div class="cart-empty"><h4>Your bag is empty</h4><p>Find the shade that feels like you.</p></div>`;
+      foot.innerHTML = `<a href="#best-sellers" class="btn full" data-close-cart>SHOP BEST SELLERS</a>`;
+      return;
+    }
+    body.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="thumb" style="background:${tint(i.color)}">${art(i.type,i.color).replace('<svg','<svg style="width:46px;height:46px"')}</div>
+        <div><b>${i.name}</b><span style="font-size:12px;color:var(--muted)">${i.shade}</span>
+          <div class="qty"><button data-dec="${i.key}" aria-label="Decrease">−</button><span>${i.qty}</span><button data-inc="${i.key}" aria-label="Increase">+</button></div>
+        </div>
+        <div class="price">${fmt(i.price*i.qty)}<button class="rm" data-rm="${i.key}">Remove</button></div>
+      </div>`).join('');
+    const subtotal = cart.reduce((a,i)=>a+i.price*i.qty,0);
+    const free = subtotal >= 50;
+    foot.innerHTML = `
+      <div class="row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+      <div class="row" style="color:var(--muted);font-size:13px"><span>Shipping</span><span>${free ? 'Free' : fmt(5)}</span></div>
+      <small>${free ? 'You unlocked free shipping.' : `Add ${fmt(50-subtotal)} more for free shipping.`} Use WELCOME10 at checkout.</small>
+      <button class="btn full" id="checkout">CHECKOUT · ${fmt(subtotal + (free?0:5))}</button>`;
+  }
+  $('#cartBody').addEventListener('click', e => {
+    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rm = e.target.closest('[data-rm]');
+    const key = (inc||dec||rm||{}).dataset && (inc||dec||rm).dataset[inc?'inc':dec?'dec':'rm'];
+    if(!key) return;
+    const item = cart.find(i => i.key === key); if(!item) return;
+    if(inc) item.qty++;
+    if(dec) item.qty--;
+    if(rm || item.qty <= 0) cart.splice(cart.indexOf(item),1);
+    updateCount(false); renderCart();
+  });
+  $('#cartFoot').addEventListener('click', e => {
+    if(e.target.id === 'checkout'){ toast('Checkout is a demo in this portfolio 🌷'); }
+    if(e.target.closest('[data-close-cart]')){ closeCart(); }
+  });
+
+  /* ---------- Overlays ---------- */
+  const scrim = $('#scrim'), cartEl = $('#cart'), searchEl = $('#search'), mmenu = $('#mmenu');
+  function openCart(){ closeAll(); cartEl.classList.add('open'); scrim.classList.add('show'); renderCart(); }
+  function closeCart(){ cartEl.classList.remove('open'); scrim.classList.remove('show'); }
+  function openSearch(){ closeAll(); searchEl.classList.add('open'); scrim.classList.add('show'); setTimeout(()=>$('#q').focus(),300); runSearch(''); }
+  function closeSearch(){ searchEl.classList.remove('open'); scrim.classList.remove('show'); }
+  function openMenu(){ mmenu.classList.add('open'); mmenu.setAttribute('aria-hidden','false'); $('#burger').setAttribute('aria-expanded','true'); }
+  function closeMenu(){ mmenu.classList.remove('open'); mmenu.setAttribute('aria-hidden','true'); $('#burger').setAttribute('aria-expanded','false'); }
+  function closeAll(){ closeCart(); closeSearch(); closeMenu(); }
+
+  $('#openCart').onclick = openCart;
+  $('#closeCart').onclick = closeCart;
+  $('#openSearch').onclick = openSearch;
+  $('#closeSearch').onclick = closeSearch;
+  $('#burger').onclick = openMenu;
+  $('#closeMenu').onclick = closeMenu;
+  $$('[data-close]', mmenu).forEach(a => a.addEventListener('click', closeMenu));
+  scrim.onclick = closeAll;
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); if(e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); openSearch(); } });
+
+  /* ---------- Search ---------- */
+  const results = $('#results');
+  function runSearch(q){
+    const term = q.trim().toLowerCase();
+    const list = products.filter(p => !term || (p.name+' '+p.cat+' '+p.type).toLowerCase().includes(term));
+    if(!list.length){ results.innerHTML = `<p class="empty">No matches for “${q}”. Try “blush” or “lip”.</p>`; return; }
+    results.innerHTML = list.map(p => `
+      <button class="sr" data-sr="${p.id}">
+        <span class="dot" style="background:${tint(p.shades[0][1])}"></span>
+        <span><b>${p.name}</b><span>${fmt(p.price)} · ${p.cat}</span></span>
+      </button>`).join('');
+  }
+  $('#q').addEventListener('input', e => runSearch(e.target.value));
+  results.addEventListener('click', e => {
+    const b = e.target.closest('[data-sr]'); if(!b) return;
+    const p = products.find(x => x.id === b.dataset.sr);
+    closeSearch();
+    document.getElementById('best-sellers').scrollIntoView({behavior:'smooth'});
+    const card = document.querySelector(`.card[data-id="${p.id}"]`);
+    if(card){ setTimeout(()=>{ card.style.outline='2px solid var(--terra)'; card.style.outlineOffset='10px'; card.style.borderRadius='22px'; setTimeout(()=>{card.style.outline='';},1600); },700); }
+  });
+
+  /* ---------- Toast ---------- */
+  let tt;
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  /* ---------- Newsletter ---------- */
+  $('#news').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = $('#email').value.trim(), msg = $('#newsMsg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if(!ok){ msg.textContent = 'Please enter a valid email address.'; msg.className = 'msg err'; return; }
+    if(!$('#agree').checked){ msg.textContent = 'Please accept the privacy policy to subscribe.'; msg.className = 'msg err'; return; }
+    msg.textContent = 'Welcome to the circle! Your code is WELCOME10 ✨'; msg.className = 'msg ok';
+    $('#email').value = ''; $('#agree').checked = false;
+    toast('Subscribed. Check your inbox 💌');
+  });
+
+  /* ---------- Categories ---------- */
+  $$('.cat').forEach(c => c.addEventListener('click', () => toast(`Showing ${c.dataset.cat} products`)));
+
+  /* ---------- Nav + scroll effects ---------- */
+  const nav = $('#nav'), totop = $('#totop');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 10);
+    totop.classList.toggle('show', scrollY > 700);
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // active link
+  const linkMap = {new:'#new', makeup:'#makeup', 'best-sellers':'#best-sellers', about:'#about'};
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        $$('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ['new','makeup','best-sellers','about'].forEach(id => { const el = document.getElementById(id); if(el) io.observe(el); });
+
+  // reveal on scroll
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } });
+  }, {threshold:.12});
+  $$('.reveal').forEach(el => ro.observe(el));
+
+  // count-up numbers
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target, end = +el.dataset.count, dur = 1400, t0 = performance.now();
+      const step = t => {
+        const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1-k,3)));
+        el.textContent = end >= 100000 ? (v/1000000).toFixed(1) + 'M+' : v + (end === 100 ? '%' : end === 40 ? '+' : '');
+        if(k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step); co.unobserve(el);
+    });
+  }, {threshold:.6});
+  $$('[data-count]').forEach(el => co.observe(el));
+
+  // subtle parallax on hero art
+  const heroArt = $('#heroArt');
+  heroArt.addEventListener('pointermove', e => {
+    const r = heroArt.getBoundingClientRect();
+    heroArt.style.setProperty('--px', ((e.clientX - r.left)/r.width - .5) * 2);
+    heroArt.style.setProperty('--py', ((e.clientY - r.top)/r.height - .5) * 2);
+  });
+  heroArt.addEventListener('pointerleave', () => { heroArt.style.setProperty('--px',0); heroArt.style.setProperty('--py',0); });
+
+  // initial state
+  renderCart(); updateCount(false);
+})();
+</script>
+</body>
+</html>
